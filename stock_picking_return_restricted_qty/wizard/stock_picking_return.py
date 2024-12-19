@@ -40,17 +40,6 @@ class ReturnPicking(models.TransientModel):
 class ReturnPickingLine(models.TransientModel):
     _inherit = "stock.return.picking.line"
 
-    @api.onchange("quantity")
-    def _onchange_quantity(self):
-        restrict_return_qty = (
-            self.move_id.picking_id.picking_type_id.restrict_return_qty
-        )
-
-        qty = self.get_returned_restricted_quantity(self.move_id)
-
-        if restrict_return_qty and self.quantity > qty:
-            raise UserError(_("Return more quantities than delivered is not allowed."))
-
     def get_returned_restricted_quantity(self, stock_move):
         """This function is created to know how many products
         have the person who tries to create a return picking
